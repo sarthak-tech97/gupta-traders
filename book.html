@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Now / Enquiry | GUPTA TRADERS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div id="demoBannerSlot"></div>
+  <div id="siteHeaderSlot"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-banner-eyebrow">DIRECT DEALERSHIP ENQUIRY</span>
+      <h1>Book Now / Submit Enquiry</h1>
+      <p>Share your contact details and enquiry purpose. Our Gupta Traders team will reach out to assist you.</p>
+    </div>
+  </section>
+
+  <main class="section section-grey">
+    <div class="container">
+      <!-- ENQUIRY FORM VIEW -->
+      <div id="bookingFormView" class="book-layout">
+        <!-- LEFT: SELECTED BIKE SUMMARY -->
+        <aside class="selected-bike-card" id="selectedBikeSummary">
+          <div style="color:var(--slate);font-size:14px;">Loading selected motorcycle...</div>
+        </aside>
+
+        <!-- RIGHT: SMART CONDITIONAL ENQUIRY FORM -->
+        <div class="enquiry-form-card">
+          <div id="formErrorBanner" class="alert-banner error hidden" role="alert"></div>
+
+          <form id="enquiryForm" novalidate>
+            <!-- Anti-spam honeypot -->
+            <input type="text" id="websiteHp" name="website_hp" autocomplete="off" tabindex="-1" class="hidden" />
+
+            <!-- Manual bike selector (only visible if /book is opened without ?bike=id) -->
+            <div class="field-group hidden" id="manualBikePickerWrap">
+              <label for="manualBikeSelect">Select Motorcycle (Optional)</label>
+              <select id="manualBikeSelect" class="form-select"></select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="custName">Full Name <span class="req-star">*</span></label>
+                <input type="text" id="custName" class="form-input" placeholder="Enter your full name" maxlength="100" required />
+                <span class="field-error-text hidden" id="errCustName"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="custMobile">Indian Mobile Number <span class="req-star">*</span></label>
+                <input type="tel" id="custMobile" class="form-input" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required />
+                <span class="field-error-text hidden" id="errCustMobile"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="custCity">Village / Locality / City (Optional)</label>
+                <input type="text" id="custCity" class="form-input" placeholder="Enter your area or city" maxlength="120" />
+              </div>
+
+              <div class="field-group">
+                <label for="custEmail">Email Address (Optional)</label>
+                <input type="email" id="custEmail" class="form-input" placeholder="you@example.com" maxlength="120" />
+                <span class="field-error-text hidden" id="errCustEmail"></span>
+              </div>
+            </div>
+
+            <!-- ENQUIRY PURPOSE -->
+            <div class="field-group">
+              <label>Enquiry Purpose <span class="req-star">*</span></label>
+              <div class="purpose-grid">
+                <label class="purpose-card selected">
+                  <input type="radio" name="purpose" value="Showroom Visit / Test Ride" checked />
+                  <span>Showroom Visit / Test Ride</span>
+                </label>
+
+                <label class="purpose-card">
+                  <input type="radio" name="purpose" value="Request a Callback" />
+                  <span>Request a Callback</span>
+                </label>
+
+                <label class="purpose-card">
+                  <input type="radio" name="purpose" value="Price, Finance & EMI Details" />
+                  <span>Price, Finance &amp; EMI Details</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- OPTION A: SHOWROOM VISIT / TEST RIDE -->
+            <div class="conditional-box" id="panelVisit">
+              <div class="form-row-2">
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="visitDate">Preferred Visit Date</label>
+                  <input type="date" id="visitDate" class="form-input" />
+                </div>
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="visitTime">Preferred Time Slot</label>
+                  <select id="visitTime" class="form-select">
+                    <option value="">Select time slot</option>
+                    <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
+                    <option value="Afternoon (1:00 PM – 4:30 PM)">Afternoon (1:00 PM – 4:30 PM)</option>
+                    <option value="Evening (4:30 PM – 7:00 PM)">Evening (4:30 PM – 7:00 PM)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- OPTION B: REQUEST A CALLBACK -->
+            <div class="conditional-box hidden" id="panelCallback">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="callbackTime">Best Time to Call (Optional)</label>
+                <select id="callbackTime" class="form-select">
+                  <option value="Anytime during showroom hours">Anytime during showroom hours</option>
+                  <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
+                  <option value="Afternoon (1:00 PM – 4:30 PM)">Afternoon (1:00 PM – 4:30 PM)</option>
+                  <option value="Evening (4:30 PM – 7:00 PM)">Evening (4:30 PM – 7:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- OPTION C: PRICE, FINANCE & EMI DETAILS -->
+            <div class="conditional-box hidden" id="panelFinance">
+              <div class="form-row-2">
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="downPayment">Approximate Down Payment Budget</label>
+                  <select id="downPayment" class="form-select">
+                    <option value="₹10,000 – ₹15,000">₹10,000 – ₹15,000</option>
+                    <option value="₹15,000 – ₹25,000">₹15,000 – ₹25,000</option>
+                    <option value="₹25,000 – ₹40,000">₹25,000 – ₹40,000</option>
+                    <option value="Above ₹40,000">Above ₹40,000</option>
+                    <option value="Full Cash Purchase">Full Cash Purchase</option>
+                  </select>
+                </div>
+                <div class="field-group" style="margin-bottom:0;">
+                  <label for="exchangeOldBike">Old Bike Exchange?</label>
+                  <select id="exchangeOldBike" class="form-select">
+                    <option value="no">No</option>
+                    <option value="yes">Yes — I want to exchange my old bike</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="custMessage">Additional Message (Optional)</label>
+              <textarea id="custMessage" class="form-textarea" rows="3" maxlength="500" placeholder="Share any colour preference, old bike model for exchange, or question..."></textarea>
+            </div>
+
+            <div class="consent-row">
+              <input type="checkbox" id="consentCheck" required />
+              <label for="consentCheck">
+                I agree to be contacted by Gupta Traders via Call or WhatsApp regarding this enquiry. <span class="req-star">*</span>
+              </label>
+            </div>
+            <span class="field-error-text hidden" id="errConsent" style="margin-top:-12px;margin-bottom:14px;"></span>
+
+            <button type="submit" id="submitEnquiryBtn" class="btn btn-primary btn-block">Submit Enquiry</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- SUCCESS SCREEN VIEW -->
+      <div id="bookingSuccessView" class="hidden"></div>
+    </div>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/public.js"></script>
+  <script src="js/pdf-receipt.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
