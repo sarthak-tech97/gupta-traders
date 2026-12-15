@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Bikes | GUPTA TRADERS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="demoBannerSlot"></div>
+  <div id="siteHeaderSlot"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-banner-eyebrow">GUPTA TRADERS SHOWROOM CATALOGUE</span>
+      <h1>New Hero Bikes &amp; Scooters</h1>
+      <p>Browse current Hero models, filter by segment or price, and open any motorcycle to inspect full details.</p>
+    </div>
+  </section>
+
+  <main class="section section-grey">
+    <div class="container">
+      <div class="filter-toolbar">
+        <input type="search" id="newSearchInput" class="form-input" placeholder="Search by bike name..." />
+
+        <select id="newSegmentFilter" class="form-select">
+          <option value="all">All Categories</option>
+          <option value="Commuter">Commuter</option>
+          <option value="Sports">Sports</option>
+          <option value="Scooter">Scooter</option>
+        </select>
+
+        <select id="newAvailFilter" class="form-select">
+          <option value="Available" selected>Available Only</option>
+          <option value="all">All Availability</option>
+          <option value="Coming Soon">Coming Soon</option>
+          <option value="Sold">Sold</option>
+        </select>
+
+        <select id="newPriceSort" class="form-select">
+          <option value="default">Sort: Default</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="catalog-count-bar">
+        <span id="newBikesCount">Loading new bikes...</span>
+      </div>
+
+      <div class="catalog-grid" id="newBikesGrid">
+        <div class="empty-state-box">Loading new motorcycles...</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/public.js"></script>
+  <script>
+    GT_PUBLIC.initNewBikesPage();
+  </script>
+</body>
+</html>
