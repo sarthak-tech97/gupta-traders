@@ -1,0 +1,1993 @@
+/* =============================================================================
+   GUPTA TRADERS — SHARED DESIGN TOKENS & PUBLIC WEBSITE STYLES (PHASE 1 + 2)
+   ============================================================================= */
+
+:root {
+  --white: #FFFFFF;
+  --light-grey: #F4F5F7;
+  --border: #E2E5EC;
+  --hero-red: #D91B24;
+  --hero-red-dark: #B5121A;
+  --charcoal: #181A1F;
+  --charcoal-soft: #252830;
+  --slate: #5C6270;
+  --green: #15803D;
+  --green-bg: #DCFCE7;
+  --amber: #D97706;
+  --amber-bg: #FEF3C7;
+
+  --shadow-sm: 0 2px 10px rgba(24, 26, 31, 0.06);
+  --shadow-md: 0 10px 26px rgba(24, 26, 31, 0.11);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --container: 1220px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--white);
+  color: var(--charcoal);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   DEMO MODE NOTICE
+   --------------------------------------------------------------------------- */
+.demo-strip {
+  background: var(--amber-bg);
+  border-bottom: 1px solid #F59E0B;
+  color: #78350F;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 16px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   TOP UTILITY BAR
+   --------------------------------------------------------------------------- */
+.utility-bar {
+  background: var(--light-grey);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--charcoal);
+  padding: 8px 0;
+}
+
+.utility-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.utility-left,
+.utility-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.utility-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.utility-item a:hover {
+  color: var(--hero-red);
+}
+
+.utility-wa {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   STICKY DEALERSHIP HEADER
+   --------------------------------------------------------------------------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 16px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-logo-placeholder {
+  border: 1.5px solid var(--hero-red);
+  color: var(--hero-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--border);
+}
+
+.brand-name-group strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  line-height: 1.1;
+  color: var(--charcoal);
+}
+
+.brand-name-group span {
+  display: block;
+  font-size: 12.5px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--hero-red);
+  margin-top: 1px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  padding: 7px 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--hero-red);
+  border-bottom-color: var(--hero-red);
+}
+
+.main-nav a.nav-book-btn {
+  background: var(--hero-red);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.main-nav a.nav-book-btn:hover {
+  background: var(--hero-red-dark);
+  color: var(--white);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 18px;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-primary {
+  background: var(--hero-red);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--hero-red-dark);
+}
+
+.btn-dark {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background: var(--charcoal-soft);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+}
+
+.btn-outline:hover {
+  background: var(--light-grey);
+}
+
+.btn-whatsapp-outline {
+  background: var(--white);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.btn-whatsapp-outline:hover {
+  background: var(--green-bg);
+}
+
+.btn-white-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.btn-white-outline:hover {
+  background: var(--white);
+  color: var(--charcoal);
+}
+
+.btn-sm {
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   CINEMATIC HERO BANNER (HOMEPAGE)
+   --------------------------------------------------------------------------- */
+.hero-banner {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-banner-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+  min-height: 430px;
+}
+
+.hero-banner-media {
+  position: relative;
+  background: #14171c;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  min-height: 430px;
+}
+
+.hero-banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .hero-banner-inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-banner-media {
+    clip-path: none;
+    min-height: 240px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   INNER PAGE BANNER & FILTER TOOLBAR (PHASE 2)
+   --------------------------------------------------------------------------- */
+.page-banner {
+  background: var(--charcoal);
+  color: var(--white);
+  border-bottom: 4px solid var(--hero-red);
+  padding: 38px 0;
+}
+
+.page-banner-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #FCA5A5;
+  margin-bottom: 6px;
+}
+
+.page-banner h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.page-banner p {
+  font-size: 14.5px;
+  color: #CBD2DF;
+  margin-top: 6px;
+  max-width: 640px;
+}
+
+.filter-toolbar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-toolbar-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--hero-red);
+}
+
+.catalog-count-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: var(--slate);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   SECTIONS & HEADINGS
+   --------------------------------------------------------------------------- */
+.section {
+  padding: 56px 0;
+}
+
+.section-grey {
+  background: var(--light-grey);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.section-heading-centered {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading h2,
+.section-heading-centered h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--charcoal);
+}
+
+.section-heading p,
+.section-heading-centered p {
+  font-size: 14.5px;
+  color: var(--slate);
+  margin-top: 5px;
+}
+
+.heading-line {
+  width: 56px;
+  height: 3px;
+  background: var(--hero-red);
+  margin: 10px auto 0;
+}
+
+/* ---------------------------------------------------------------------------
+   CATEGORY ENTRY CARDS (HOMEPAGE)
+   --------------------------------------------------------------------------- */
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.category-photo-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.category-photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.category-media-wrap {
+  height: 230px;
+  background: var(--light-grey);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.category-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.badge-new {
+  background: var(--hero-red);
+  color: var(--white);
+}
+
+.badge-used {
+  background: var(--amber);
+  color: var(--white);
+}
+
+.category-card-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.category-card-body h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+
+.category-card-body p {
+  font-size: 13.5px;
+  color: var(--slate);
+}
+
+/* ---------------------------------------------------------------------------
+   BIKE PRODUCT GRIDS & CARDS
+   --------------------------------------------------------------------------- */
+.explore-showcase-grid,
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.catalog-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.bike-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bike-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.bike-card-photo {
+  position: relative;
+  height: 195px;
+  background: var(--light-grey);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bike-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avail-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.avail-available {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.avail-sold {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.avail-soon {
+  background: var(--amber-bg);
+  color: #92400E;
+}
+
+.bike-card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bike-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.bike-card-name {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--charcoal);
+  margin: 4px 0 8px;
+  line-height: 1.3;
+}
+
+.bike-card-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--hero-red);
+  margin-bottom: 10px;
+}
+
+.bike-card-price small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.bike-card-price.unverified {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.colour-swatches {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.colour-swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 26, 31, 0.25);
+}
+
+.used-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.used-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.bike-card-cta {
+  margin-top: auto;
+}
+
+.used-spotlight-card {
+  background: var(--charcoal);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  border-top: 4px solid var(--hero-red);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+}
+
+.used-spotlight-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #FCD34D;
+  margin-bottom: 10px;
+}
+
+.used-spotlight-card h3 {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.used-spotlight-card p {
+  font-size: 13.5px;
+  color: #D1D5DB;
+  margin-bottom: 18px;
+}
+
+.used-spotlight-list {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  color: #E5E7EB;
+  margin-bottom: 22px;
+}
+
+/* EMPTY / LOADING STATE */
+.empty-state-box {
+  grid-column: 1 / -1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--slate);
+  font-size: 14.5px;
+}
+
+/* ---------------------------------------------------------------------------
+   OEM BIKE DETAILS PAGE (PHASE 2)
+   --------------------------------------------------------------------------- */
+.breadcrumb {
+  font-size: 13px;
+  color: var(--slate);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a:hover {
+  color: var(--hero-red);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 12px;
+}
+
+.thumb-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.thumb-btn {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--light-grey);
+  padding: 5px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+
+.thumb-btn.active,
+.thumb-btn:hover {
+  border-color: var(--hero-red);
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.thumb-fallback {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E5E7EB;
+  color: var(--charcoal);
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+
+.thumb-btn span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--slate);
+  margin-top: 4px;
+}
+
+.main-gallery-stage {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--light-grey);
+  min-height: 410px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.main-gallery-stage img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.gallery-angle-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(24, 26, 31, 0.85);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.gallery-zoom-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(24, 26, 31, 0.85);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.detail-summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-title {
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 8px 0 10px;
+}
+
+.detail-price {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--hero-red);
+  margin-bottom: 16px;
+}
+
+.detail-price small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.highlight-box {
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.highlight-box span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  text-transform: uppercase;
+}
+
+.highlight-box strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--charcoal);
+}
+
+.colour-selector-wrap {
+  margin-bottom: 18px;
+}
+
+.colour-selector-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.colour-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.colour-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  padding: 6px 11px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.colour-chip.active {
+  border-color: var(--hero-red);
+  background: #FEF2F2;
+}
+
+.detail-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* TABS */
+.specs-tabs-box {
+  margin-top: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.specs-tab-bar {
+  display: flex;
+  background: var(--light-grey);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.specs-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--slate);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.specs-tab-btn.active {
+  color: var(--hero-red);
+  border-bottom-color: var(--hero-red);
+  background: var(--white);
+}
+
+.specs-tab-panel {
+  padding: 24px;
+}
+
+.specs-table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 32px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.spec-row span:first-child {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+.spec-row span:last-child {
+  font-weight: 700;
+  color: var(--charcoal);
+  text-align: right;
+}
+
+.features-list {
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+  font-size: 14.5px;
+}
+
+/* INDICATIVE EMI ESTIMATOR */
+.emi-box {
+  margin-top: 28px;
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.emi-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.emi-control {
+  margin-bottom: 14px;
+}
+
+.emi-control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.emi-slider {
+  width: 100%;
+  accent-color: var(--hero-red);
+  cursor: pointer;
+}
+
+.emi-result-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+}
+
+.emi-result-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--hero-red);
+  margin: 4px 0;
+}
+
+.emi-note {
+  font-size: 12px;
+  color: var(--slate);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+/* LIGHTBOX MODAL */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 22, 0.92);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-stage {
+  max-width: 92vw;
+  max-height: 76vh;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-stage img {
+  max-height: 72vh;
+  transition: transform 0.2s ease;
+  cursor: zoom-in;
+}
+
+.lightbox-stage img.zoomed {
+  transform: scale(1.65);
+  cursor: zoom-out;
+}
+
+.lightbox-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   WHY CHOOSE GUPTA TRADERS & FOOTER
+   --------------------------------------------------------------------------- */
+.trust-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.trust-item-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trust-accent {
+  width: 34px;
+  height: 4px;
+  background: var(--hero-red);
+  margin-bottom: 14px;
+}
+
+.trust-item-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+
+.trust-item-card p {
+  font-size: 13.5px;
+  color: var(--slate);
+}
+
+.site-footer {
+  background: var(--charcoal);
+  color: #CBD2DF;
+  border-top: 3px solid var(--hero-red);
+  padding: 50px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr;
+  gap: 32px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #2C303A;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.footer-tagline {
+  color: #FCA5A5;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #9CA3AF;
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   --------------------------------------------------------------------------- */
+@media (max-width: 1060px) {
+  .explore-showcase-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trust-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  /* MOBILE FIX: Hide homepage hero banner photo on mobile for a clean, fast start */
+  .hero-banner {
+    background: var(--white);
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-left {
+    padding: 34px 0 38px;
+  }
+
+  .hero-left::after {
+    display: none;
+  }
+
+  .hero-headline {
+    font-size: 32px;
+  }
+
+  .category-cards-grid,
+  .detail-grid,
+  .emi-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-showcase-grid,
+  .catalog-grid,
+  .catalog-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-toolbar,
+  .filter-toolbar-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 20px;
+    gap: 10px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a.nav-book-btn {
+    text-align: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .explore-showcase-grid,
+  .catalog-grid,
+  .catalog-grid-3,
+  .trust-strip-grid,
+  .filter-toolbar,
+  .filter-toolbar-3,
+  .specs-table-grid,
+  .features-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb-strip {
+    flex-direction: row;
+    order: 2;
+    overflow-x: auto;
+  }
+
+  .thumb-btn {
+    min-width: 78px;
+  }
+
+  .main-gallery-stage {
+    min-height: 280px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .page-banner h1 {
+    font-size: 25px;
+  }
+}
+/* =============================================================================
+   PHASE 3 ADDITIONS — BOOK NOW FORM, SUCCESS RECEIPT & ABOUT/CONTACT PAGE
+   ============================================================================= */
+
+.form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--charcoal);
+  background: var(--white);
+  resize: vertical;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--hero-red);
+}
+
+.btn-whatsapp {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-whatsapp:hover {
+  background: #166534;
+}
+
+/* BOOK NOW LAYOUT */
+.book-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.selected-bike-card,
+.enquiry-form-card,
+.success-card,
+.contact-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.selected-bike-photo {
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.selected-bike-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field-group {
+  margin-bottom: 15px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 5px;
+}
+
+.req-star {
+  color: var(--hero-red);
+}
+
+.field-error-text {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hero-red);
+  margin-top: 4px;
+}
+
+.form-input.input-invalid,
+.form-select.input-invalid {
+  border-color: var(--hero-red);
+  background: #FEF2F2;
+}
+
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.purpose-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--charcoal);
+  background: var(--white);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.purpose-card input {
+  margin-top: 3px;
+  accent-color: var(--hero-red);
+}
+
+.purpose-card.selected {
+  border-color: var(--hero-red);
+  background: #FEF2F2;
+}
+
+.conditional-box {
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.consent-row input {
+  margin-top: 4px;
+  accent-color: var(--hero-red);
+}
+
+.consent-row label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.alert-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.alert-banner.error {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+.alert-banner.demo {
+  background: var(--amber-bg);
+  border: 1px solid #F59E0B;
+  color: #78350F;
+  text-align: left;
+}
+
+/* SUCCESS SCREEN */
+.success-card {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 36px 28px;
+}
+
+.success-badge-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 32px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.receipt-box {
+  text-align: left;
+  background: var(--light-grey);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-row span {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+.receipt-row strong {
+  color: var(--charcoal);
+  text-align: right;
+}
+
+.receipt-disclaimer {
+  font-size: 12px;
+  color: var(--slate);
+  margin-bottom: 18px;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pdf-status-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+/* ABOUT & CONTACT PAGE */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.showroom-photo-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--light-grey);
+  height: 230px;
+  margin: 16px 0 20px;
+}
+
+.showroom-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-detail-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-detail-row:last-of-type {
+  border-bottom: none;
+}
+
+.contact-detail-row span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.contact-detail-row strong {
+  font-size: 15.5px;
+  color: var(--charcoal);
+}
+
+.map-container {
+  margin-top: 16px;
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--light-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--slate);
+  font-size: 13.5px;
+}
+
+@media (max-width: 860px) {
+  .book-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row-2,
+  .purpose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .receipt-row strong {
+    text-align: left;
+  }
+}
+/* Homepage Photo-Only Bike Gallery */
+.bike-photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.bike-photo-item {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  aspect-ratio: 4 / 3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bike-photo-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.bike-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .bike-photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* Clean Text Spacing & Hero Balance (Gupta Traders) */
+.hero-section {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 36px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d91b24;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #14171c;
+  margin: 0 0 14px 0;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4b5563;
+  max-width: 500px;
+  margin: 0 0 22px 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-media-box {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #14171c;
+  aspect-ratio: 16 / 10;
+}
+
+.hero-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Section Heading Clean Spacing */
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.25;
+  margin: 0 0 8px 0;
+  color: #14171c;
+}
+
+.section-heading p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  color: #4b5563;
+}
+
+/* 4-Photo New Bikes Gallery */
+.bike-photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.bike-photo-item {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  aspect-ratio: 4 / 3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bike-photo-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.bike-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 900px) {
+  .hero-section {
+    padding: 24px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bike-photo-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+/* Final CSS Order on contact.html Left Panel:
+   1. Owner Photo + "Sarthak Gupta" + "Owner, Gupta Traders" (top)
+   2. About Gupta Traders heading & paragraph (just below owner block, above buttons)
+   3. Action buttons (bottom)
+*/
+.contact-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-panel > h2 {
+  order: 2;
+  margin-top: 18px;
+}
+
+.contact-panel > h2 + p {
+  order: 3;
+  margin-bottom: 18px;
+}
+
+.contact-panel > .showroom-photo-wrap {
+  order: 1;
+  margin: 0 0 6px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.contact-panel > .showroom-photo-wrap img {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+  margin: 0 auto 12px auto;
+  display: block;
+  box-shadow: 0 8px 20px rgba(20, 23, 28, 0.1);
+}
+
+.contact-panel > .showroom-photo-wrap::after {
+  content: "Sarthak Gupta\AOwner, Gupta Traders";
+  white-space: pre-line;
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #14171c;
+  line-height: 1.45;
+  border-top: 3px solid #d91b24;
+  padding-top: 8px;
+  max-width: 220px;
+  margin: 4px auto 0 auto;
+}
+
+.contact-panel > div:last-of-type {
+  order: 4;
+}
+/* Refined Royal Dealership Typography - Contact Left Panel */
+.owner-badge-caption {
+  text-align: left;
+  padding: 12px 4px 14px 4px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+}
+
+.owner-styled-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #14171c;
+  line-height: 1.2;
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid #b91c1c;
+}
+
+.owner-styled-role {
+  margin-top: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.about-copy-block {
+  margin-bottom: 18px;
+}
+
+.about-copy-block h2 {
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #14171c;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.about-copy-block p {
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #4b5563;
+  margin: 0;
+}
+
+.contact-panel .btn {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}

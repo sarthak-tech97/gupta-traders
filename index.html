@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | GUPTA TRADERS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- DARK CHARCOAL SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <strong>GUPTA TRADERS</strong>
+        <span id="adminIdentity">Checking session...</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item-btn active" data-module="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-module="bikes">
+          <span>Manage Bikes</span>
+          <span class="nav-pill-count" id="navBikesCount">0</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-module="enquiries">
+          <span>Enquiries &amp; Visits</span>
+          <span class="nav-pill-count" id="navNewEnqCount">0</span>
+        </button>
+        <button type="button" class="nav-item-btn" data-module="settings">
+          <span>Business Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" class="nav-item-btn" style="text-decoration:none;">
+          <span>View Public Site &nearr;</span>
+        </a>
+        <button type="button" class="nav-item-btn" id="logoutBtn" style="color:#FCA5A5;">
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <h2 id="moduleHeading">Dashboard</h2>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="topAddBikeBtn">+ Add New Bike</button>
+          <button type="button" class="btn btn-outline" id="topViewNewEnqBtn">View New Enquiries</button>
+          <button type="button" class="btn btn-outline" id="topExportCsvBtn">Export Enquiries CSV</button>
+        </div>
+      </header>
+
+      <main class="workspace-body">
+        <div id="adminDemoBanner" class="alert alert-warn hidden">
+          <strong>[DEMO MODE PREVIEW]</strong> Supabase is not yet connected in <code>js/config.js</code> (Phase 5). Dashboard shows no fake live enquiry stats. Saving bikes, uploading photos, and managing real enquiries activate automatically once Supabase is connected.
+        </div>
+
+        <div id="adminToast" class="alert hidden" role="status"></div>
+
+        <!-- ===============================================================
+             MODULE 1 — DASHBOARD OVERVIEW
+             =============================================================== -->
+        <section id="mod-dashboard">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Enquiries</h3>
+              <button type="button" class="btn btn-outline btn-xs" id="dashAllEnqBtn">Open All Enquiries &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Mobile</th>
+                    <th>Selected Bike</th>
+                    <th>Purpose</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             MODULE 2 — MANAGE BIKES
+             =============================================================== -->
+        <section id="mod-bikes" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Motorcycle Inventory</h3>
+              <button type="button" class="btn btn-primary" id="bikesAddBtn">+ Add New Bike</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              <input type="search" id="bikeSearchInput" class="input" placeholder="Search by model or brand..." />
+              <select id="bikeCatFilter" class="select">
+                <option value="all">All Categories</option>
+                <option value="new">New Bikes</option>
+                <option value="second-hand">Second-Hand Bikes</option>
+              </select>
+              <select id="bikeAvailFilter" class="select">
+                <option value="all">All Availability</option>
+                <option value="Available">Available</option>
+                <option value="Sold">Sold</option>
+                <option value="Coming Soon">Coming Soon</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Bike &amp; Brand</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bikesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             MODULE 3 — ENQUIRIES, VISITS & FOLLOW-UPS
+             =============================================================== -->
+        <section id="mod-enquiries" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Customer Enquiries, Visits &amp; Follow-ups</h3>
+              <button type="button" class="btn btn-outline btn-xs" id="enqExportCsvBtn">Export Filtered CSV</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              <input type="search" id="enqSearchInput" class="input" placeholder="Search name, mobile, ref or bike..." />
+              <select id="enqStatusFilter" class="select">
+                <option value="all">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Visit Scheduled">Visit Scheduled</option>
+                <option value="Converted / Sold">Converted / Sold</option>
+                <option value="Not Interested">Not Interested</option>
+              </select>
+              <select id="enqFollowFilter" class="select">
+                <option value="all">All Follow-ups &amp; Visits</option>
+                <option value="today">Today's Follow-ups</option>
+                <option value="overdue">Overdue Follow-ups</option>
+                <option value="pending">All Pending Follow-ups</option>
+                <option value="visits-today">Today's Scheduled Visits</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer &amp; Ref</th>
+                    <th>Mobile</th>
+                    <th>Selected Bike</th>
+                    <th>Purpose</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Next Follow-up</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             MODULE 4 — BUSINESS SETTINGS
+             =============================================================== -->
+        <section id="mod-settings" class="hidden">
+          <div class="panel" style="max-width:780px;">
+            <div class="panel-header">
+              <h3>Showroom Business Settings</h3>
+            </div>
+            <form id="settingsForm">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="setDealerName">Dealership Name</label>
+                  <input type="text" id="setDealerName" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="setTagline">Tagline</label>
+                  <input type="text" id="setTagline" class="input" required />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="setPhone">Verified Phone Number</label>
+                  <input type="text" id="setPhone" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="setWhatsapp">Verified WhatsApp Number (with 91)</label>
+                  <input type="text" id="setWhatsapp" class="input" required />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="setEmail">Email Address</label>
+                  <input type="email" id="setEmail" class="input" />
+                </div>
+                <div class="field">
+                  <label for="setHours">Opening Hours</label>
+                  <input type="text" id="setHours" class="input" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="setAddress">Full Showroom Address</label>
+                <textarea id="setAddress" class="textarea" rows="2" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="setMapUrl">Google Maps Embed URL (https://www.google.com/maps/embed?...)</label>
+                <input type="url" id="setMapUrl" class="input" placeholder="Paste Google Maps Share -> Embed iframe src URL" />
+              </div>
+
+              <button type="submit" id="saveSettingsBtn" class="btn btn-primary">Save Business Settings</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: ADD / EDIT BIKE + MULTI-PHOTO UPLOADER
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="bikeModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <strong id="bikeModalTitle">Add New Bike</strong>
+        <button type="button" class="btn btn-outline btn-xs" id="closeBikeModal">Close &times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="bikeForm">
+          <input type="hidden" id="bikeIdField" />
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="bikeCategory">Category *</label>
+              <select id="bikeCategory" class="select">
+                <option value="new">New Bike</option>
+                <option value="second-hand">Second-Hand Bike</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bikeSubCat">Segment</label>
+              <select id="bikeSubCat" class="select">
+                <option value="Commuter">Commuter</option>
+                <option value="Sports">Sports</option>
+                <option value="Scooter">Scooter</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bikeBrand">Brand *</label>
+              <input type="text" id="bikeBrand" class="input" value="Hero" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="bikeName">Model Name *</label>
+              <input type="text" id="bikeName" class="input" placeholder="e.g. Hero Splendor+ XTEC" required />
+            </div>
+            <div class="field">
+              <label for="bikePrice">Price in INR (Leave blank if unverified)</label>
+              <input type="number" id="bikePrice" class="input" min="0" placeholder="e.g. 79911" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="bikeAvailability">Availability</label>
+              <select id="bikeAvailability" class="select">
+                <option value="Available">Available</option>
+                <option value="Sold">Sold</option>
+                <option value="Coming Soon">Coming Soon</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bikeEngine">Engine CC (Optional)</label>
+              <input type="text" id="bikeEngine" class="input" placeholder="e.g. 97.2 cc" />
+            </div>
+            <div class="field">
+              <label for="bikeMileage">Mileage (Optional)</label>
+              <input type="text" id="bikeMileage" class="input" placeholder="Verified figure only" />
+            </div>
+          </div>
+
+          <!-- SECOND-HAND SPECIFIC FIELDS -->
+          <div id="usedFieldsWrap" class="grid-2 hidden" style="background:var(--light-grey);padding:12px;border-radius:6px;margin-bottom:13px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="bikeYear">Manufacturing Year</label>
+              <input type="number" id="bikeYear" class="input" min="1995" max="2035" placeholder="e.g. 2023" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="bikeKm">Kilometres Driven</label>
+              <input type="number" id="bikeKm" class="input" min="0" placeholder="e.g. 14200" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="bikeOwner">Owner Status</label>
+              <input type="text" id="bikeOwner" class="input" placeholder="e.g. 1st Owner" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="bikeCondition">Condition Summary</label>
+              <input type="text" id="bikeCondition" class="input" placeholder="e.g. Good Condition" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bikeColours">Colours (Optional — One per line as Name:#HEX)</label>
+            <textarea id="bikeColours" class="textarea" rows="2" placeholder="Black Silver:#1E2025&#10;Sports Red:#D91B24"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="bikeSpecs">Specifications (Optional — Label:Value per line)</label>
+              <textarea id="bikeSpecs" class="textarea" rows="3" placeholder="Transmission:4-Speed&#10;Brakes:IBS Drum&#10;Fuel Tank:9.8 Litres"></textarea>
+            </div>
+            <div class="field">
+              <label for="bikeFeatures">Features (Optional — One per line)</label>
+              <textarea id="bikeFeatures" class="textarea" rows="3" placeholder="i3S Start-Stop&#10;USB Charging Port"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bikeDescription">Description (Optional)</label>
+            <textarea id="bikeDescription" class="textarea" rows="2" placeholder="Verified showroom notes about this motorcycle..."></textarea>
+          </div>
+
+          <div class="field" style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="bikeFeatured" />
+            <label for="bikeFeatured" style="margin:0;cursor:pointer;">Feature this bike on Homepage</label>
+          </div>
+
+          <!-- MULTIPLE PHOTO UPLOADER -->
+          <div class="field">
+            <label for="bikePhotoInput">Motorcycle Photographs (Multiple JPEG, PNG, WebP — Auto-compressed)</label>
+            <div class="upload-zone">
+              <input type="file" id="bikePhotoInput" accept="image/jpeg,image/png,image/webp" multiple class="input" />
+              <div id="photoPreviewGrid" class="photo-preview-grid"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+            <button type="button" class="btn btn-outline" id="cancelBikeModal">Cancel</button>
+            <button type="submit" id="saveBikeBtn" class="btn btn-primary">Save Motorcycle</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: ENQUIRY DETAILS, MANUAL MARK VISITED & FOLLOW-UPS
+       ======================================================================= -->
+  <div class="modal-backdrop hidden" id="enquiryModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <strong id="enqModalTitle">Enquiry Details</strong>
+        <button type="button" class="btn btn-outline btn-xs" id="closeEnqModal">Close &times;</button>
+      </div>
+      <div class="modal-body" id="enqModalBody"></div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

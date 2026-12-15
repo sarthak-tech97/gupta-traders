@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second-Hand Bikes | GUPTA TRADERS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="demoBannerSlot"></div>
+  <div id="siteHeaderSlot"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-banner-eyebrow">PRE-OWNED &amp; EXCHANGE COLLECTION</span>
+      <h1>Second-Hand Bikes</h1>
+      <p>Multi-brand pre-owned motorcycles inspected at Gupta Traders — filter by brand, price range, and availability.</p>
+    </div>
+  </section>
+
+  <main class="section section-grey">
+    <div class="container">
+      <div class="filter-toolbar filter-toolbar-3">
+        <select id="usedBrandFilter" class="form-select">
+          <option value="all">All Brands</option>
+        </select>
+
+        <select id="usedPriceFilter" class="form-select">
+          <option value="all">All Price Ranges</option>
+          <option value="under50">Under ₹50,000</option>
+          <option value="50to75">₹50,000 – ₹75,000</option>
+          <option value="above75">Above ₹75,000</option>
+        </select>
+
+        <select id="usedAvailFilter" class="form-select">
+          <option value="Available" selected>Available Only</option>
+          <option value="all">Show All (Including Sold)</option>
+          <option value="Sold">Sold Only</option>
+        </select>
+      </div>
+
+      <div class="catalog-count-bar">
+        <span id="usedBikesCount">Loading second-hand bikes...</span>
+      </div>
+
+      <div class="catalog-grid catalog-grid-3" id="usedBikesGrid">
+        <div class="empty-state-box">Loading second-hand motorcycles...</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/public.js"></script>
+  <script>
+    GT_PUBLIC.initSecondHandPage();
+  </script>
+</body>
+</html>
